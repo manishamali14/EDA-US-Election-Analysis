@@ -1,29 +1,31 @@
 # US Election Analysis (1976 to 2020)
 
+## Project Overview
+
 This is my exploratory data analysis project on U.S. Presidential and Senate elections from 1976 to 2020. I picked this topic because I was curious to see how voting in the U.S. has changed over the years and whether elections are really getting more divided.
 
-## Questions I wanted to answer
+I wanted to answer four questions:
 
 * How did the vote share of each party change in presidential elections?
 * How often did a state vote for one party for President and a different party for Senate?
 * Are presidential races in states getting closer or more one sided?
 * How did Senate seats change between Democrats and Republicans?
 
-## Dataset
+The data is from the MIT Election Data and Science Lab and has state level results for every candidate. The repo has:
 
-I used the election data from the MIT Election Data and Science Lab. It has state level results for every candidate.
+* `EDA US election analysis` with all my code, analysis and charts
+* `1976-2020-president.csv` (4,287 rows) and `1976-2020-senate.csv` (3,629 rows)
+* `images/` with the charts used in this README
 
-* `1976-2020-president.csv` (4,287 rows)
-* `1976-2020-senate.csv` (3,629 rows)
+## Requirements
 
-## Files in this repo
+* Python 3
+* Pandas and Matplotlib (`pip install pandas matplotlib notebook`)
+* Jupyter Notebook or Kaggle
 
-* `EDA US election analysis` has all my code, analysis and charts
-* `1976-2020-president.csv` and `1976-2020-senate.csv` are the datasets
-* `images/` has the charts I used in this README
-* `README.md` is this file
+To run it, clone this repo, change the file path in the first code cell to where the CSV files are, and run all cells.
 
-## Tools I used
+## Tools and Technologies
 
 * Python
 * Pandas for cleaning and analysis
@@ -31,13 +33,7 @@ I used the election data from the MIT Election Data and Science Lab. It has stat
 * Jupyter Notebook and Kaggle to run the code
 * GitHub to share the project
 
-If you want to run it, you need Python 3 and these libraries:
-
-```
-pip install pandas matplotlib notebook
-```
-
-## What I did
+## Process
 
 ### Step 1: Looking at the data
 First I checked the size of both files, the missing values in each column and if there were any duplicate rows.
@@ -59,14 +55,9 @@ This part took the most time. Here is what I did:
 I did not drop any rows just because of missing values.
 
 ### Step 3: Analysis
-After cleaning, I looked at:
+After cleaning, I looked at presidential vote share by party, split ticket voting, the median winning margin in presidential races, and Senate seat share by party.
 
-1. Presidential vote share by party
-2. Split ticket voting
-3. Median winning margin in presidential races
-4. Senate seat share by party
-
-## What I found
+## Insights
 
 ### Presidential vote share
 Republicans had their best year in 1984 with 58.5% of the vote, and Democrats had theirs in 2008 with 52.8%. Third parties only really mattered in 1980, 1992 and 1996. In 1992 they got almost 20% of the vote.
@@ -83,38 +74,27 @@ The median winning margin in a state went up from 8.2% in 1992 to 17.1% in 2016.
 
 ![Median Winning Margin](images/median_winning_margin.png)
 
-### Senate races per year
-Each election had between 33 and 37 Senate races. Normally it is around 33 or 34, but years like 2010 and 2014 had more because of special elections.
-
-### Senate seats
-Senate results change a lot between elections because only about a third of the seats are up each time. Democrats won 23 of 33 races in 2012, and just two years later Republicans won 24 of 36.
+### Senate races and seats
+Each election had between 33 and 37 Senate races, with more in years that had special elections like 2010 and 2014. Senate results change a lot between elections because only about a third of the seats are up each time. Democrats won 23 of 33 races in 2012, and just two years later Republicans won 24 of 36.
 
 ![Senate Seat Share Difference](images/senate_seat_share_difference.png)
 
 ### Overall
-From this project I can see that voters in the U.S. have become more loyal to one party, and there are fewer states that are actually competitive.
+Voters in the U.S. have become more loyal to one party, and there are fewer states that are actually competitive.
 
-## What I learned
+## Recommendations
 
-* Real data is messy. The Georgia runoffs and the Wyoming labels would have given me wrong results if I did not check them.
-* Not every missing value needs to be filled or dropped. Sometimes it has a meaning, like the "other" votes here.
-* Checking the output after every step helped me catch mistakes early.
+* Campaigns should focus their time and money on the few close states, since most states are now won by big margins.
+* Since split ticket voting has almost disappeared, a state's presidential result is a good starting point for predicting its Senate race.
+* Third parties rarely change the result, so they matter mostly in unusual years like 1992.
+* For Senate control, it is important to look at which seats are up in that cycle, because results swing a lot from one election to the next.
 
-## What can be improved
+## Future Improvements
 
-* Add the 2022 and 2024 elections to see if the trends continue
+* Add the 2022 and 2024 elections
 * Use county level data to compare cities and rural areas
-* Add House of Representatives results for a better view of split ticket voting
-* Look at voter turnout
-* Use electoral votes instead of only the popular vote
-* Make interactive charts or maps using Plotly or Tableau
-* Count independents like Sanders and King with the party they work with
-
-## How to run
-
-1. Clone this repo
-2. Change the file path in the first code cell to where the CSV files are
-3. Open the notebook and run all cells
+* Use electoral votes along with the popular vote
+* Make interactive maps with Plotly or Tableau
 
 ## Author
 
